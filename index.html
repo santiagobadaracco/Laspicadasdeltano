@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 
@@ -15,10 +15,77 @@
 <style>
 
 body{
-background:#111;
+background:#0f1412;
 color:white;
 font-family:sans-serif;
+overflow-x:hidden;
 }
+
+/* ==========================
+   LUCES NAVIDEÑAS
+========================== */
+
+.christmas-lights{
+display:flex;
+justify-content:space-around;
+align-items:center;
+padding:10px 0 6px;
+background:#0b1f16;
+border-bottom:2px solid rgba(212,175,55,0.45);
+position:sticky;
+top:0;
+z-index:60;
+}
+
+.light{
+width:12px;
+height:12px;
+border-radius:50%;
+animation:glow 1.8s infinite alternate;
+}
+
+.light:nth-child(4n+1){ background:#ef4444; box-shadow:0 0 12px #ef4444; animation-delay:0s; }
+.light:nth-child(4n+2){ background:#f59e0b; box-shadow:0 0 12px #f59e0b; animation-delay:0.45s; }
+.light:nth-child(4n+3){ background:#22c55e; box-shadow:0 0 12px #22c55e; animation-delay:0.9s; }
+.light:nth-child(4n+4){ background:#fef08a; box-shadow:0 0 12px #fef08a; animation-delay:1.35s; }
+
+@keyframes glow{
+from{ opacity:0.45; transform:scale(0.85); }
+to{ opacity:1; transform:scale(1.1); }
+}
+
+/* ==========================
+   COPOS DE NIEVE
+========================== */
+
+.snowflakes{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:40;
+overflow:hidden;
+}
+
+.snowflake{
+position:absolute;
+top:-10%;
+color:rgba(255,255,255,0.65);
+font-size:1.1rem;
+user-select:none;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{ transform:translateY(0) translateX(0); opacity:0.8; }
+100%{ transform:translateY(115vh) translateX(25px); opacity:0.15; }
+}
+
+/* ==========================
+   HERO
+========================== */
 
 .hero{
 height:680px;
@@ -29,17 +96,27 @@ display:flex;
 align-items:center;
 justify-content:center;
 text-align:center;
+position:relative;
 }
 
 .overlay{
-background:rgba(0,0,0,0.6);
+background:linear-gradient(180deg, rgba(11,31,22,0.72) 0%, rgba(59,14,20,0.68) 100%);
 width:100%;
 height:100%;
 display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:center;
+padding:0 16px;
 }
+
+.gold-border{
+border:1px solid rgba(212,175,55,0.35);
+}
+
+/* ==========================
+   BOTONES FLOTANTES
+========================== */
 
 .floating-wa{
 position:fixed;
@@ -48,6 +125,13 @@ right:20px;
 background:#22c55e;
 padding:16px;
 border-radius:50%;
+z-index:50;
+box-shadow:0 4px 10px rgba(0,0,0,0.4);
+transition:.3s;
+}
+
+.floating-wa:hover{
+transform:scale(1.08);
 }
 
 .floating-phone{
@@ -57,6 +141,13 @@ right:20px;
 background:#3b82f6;
 padding:16px;
 border-radius:50%;
+z-index:50;
+box-shadow:0 4px 10px rgba(0,0,0,0.4);
+transition:.3s;
+}
+
+.floating-phone:hover{
+transform:scale(1.08);
 }
 
 .floating-instagram{
@@ -110,6 +201,7 @@ border-radius:15px;
 width:90%;
 max-width:700px;
 position:relative;
+border:3px solid #d4af37;
 }
 
 .cerrar{
@@ -134,17 +226,46 @@ display:block;
 
 <body>
 
+<!-- LUCES NAVIDEÑAS -->
+<div class="christmas-lights" aria-hidden="true">
+  <span class="light"></span><span class="light"></span><span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span><span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span><span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span><span class="light"></span><span class="light"></span>
+</div>
+
+<!-- BANNER FIESTAS -->
+<div class="bg-[#7f1d1d] text-amber-100 text-center py-2 px-4 text-sm md:text-base font-semibold tracking-wide border-b border-amber-400/30">
+  🎄 ¡Felices Fiestas! Reservá tu mesa para despedir el año en familia o con amigos 🥂
+</div>
+
+<!-- COPOS DE NIEVE -->
+<div class="snowflakes" aria-hidden="true">
+  <div class="snowflake" style="left:6%; animation-duration:11s; animation-delay:0s;">❄</div>
+  <div class="snowflake" style="left:16%; animation-duration:14s; animation-delay:2s;">✦</div>
+  <div class="snowflake" style="left:28%; animation-duration:10s; animation-delay:4s;">❄</div>
+  <div class="snowflake" style="left:41%; animation-duration:13s; animation-delay:1s;">❄</div>
+  <div class="snowflake" style="left:55%; animation-duration:12s; animation-delay:3s;">✦</div>
+  <div class="snowflake" style="left:68%; animation-duration:15s; animation-delay:0.5s;">❄</div>
+  <div class="snowflake" style="left:80%; animation-duration:11.5s; animation-delay:2.5s;">❄</div>
+  <div class="snowflake" style="left:92%; animation-duration:13.5s; animation-delay:1.5s;">✦</div>
+</div>
+
 <!-- HERO -->
 
 <section class="hero">
 
 <div class="overlay">
 
-<h1 class="text-4xl md:text-6xl font-bold text-center">
+<span class="mb-4 px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-sm font-semibold">
+  ✨ Edición Especial de Fiestas ✨
+</span>
+
+<h1 class="text-4xl md:text-6xl font-bold text-center drop-shadow-lg">
   <span style="color:#22c55e">LAS PIC</span><span style="color:white">ADAS</span> <span style="color:white">D</span><span style="color:#ef4444">EL TANO</span>
 </h1>
 
-<p class="mt-4 text-xl">
+<p class="mt-4 text-xl text-amber-50">
 Las mejores picadas para compartir en Avellaneda
 </p>
 
@@ -152,39 +273,19 @@ Las mejores picadas para compartir en Avellaneda
 ⭐ 4.0 en Google · 2479 opiniones
 </p>
 
-<div class="mt-6 flex gap-4">
+<div class="mt-6 flex flex-wrap justify-center gap-4">
 
 <a href="https://wa.me/541133541614?text=Hola%20quiero%20reservar%20una%20mesa"
-class="bg-green-600 px-6 py-3 rounded-lg font-bold">
+class="bg-green-700 hover:bg-green-600 transition border border-amber-400/40 px-6 py-3 rounded-lg font-bold shadow-lg">
 
 Reservar por WhatsApp
 
 </a>
 
 <a href="tel:1133541614"
-class="bg-blue-600 px-6 py-3 rounded-lg font-bold">
+class="bg-red-700 hover:bg-red-600 transition border border-amber-400/40 px-6 py-3 rounded-lg font-bold shadow-lg">
 
 Llamar
-
-</a>
-
-<a href="https://www.instagram.com/laspicadasdeltanook/"
-class="floating-instagram"
-target="_blank"
-aria-label="Instagram">
- 
-<svg viewBox="0 0 24 24" fill="none"
-     stroke="white"
-     stroke-width="2"
-     stroke-linecap="round"
-     stroke-linejoin="round">
-
-    <rect x="2" y="2" width="20" height="20" rx="5"></rect>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8
-             4 4 0 0 1 16 11.37z"></path>
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-
-</svg>
 
 </a>
 
@@ -202,11 +303,11 @@ aria-label="Instagram">
 
 <section class="py-16 max-w-6xl mx-auto px-6 text-center">
 
-<h2 class="text-3xl font-bold mb-6">
+<h2 class="text-3xl font-bold mb-6 text-amber-300">
 Quiénes somos
 </h2>
 
-<p class="text-lg text-gray-300 max-w-3xl mx-auto">
+<p class="text-lg text-gray-200 max-w-3xl mx-auto">
 
 En <strong>Las Picadas del Tano</strong> ofrecemos una experiencia gastronómica basada en la tradición de compartir buena comida. Nuestro restaurante en Piñeyro es un punto de encuentro donde amigos, familias y parejas disfrutan de picadas abundantes, fiambres seleccionados y un ambiente cálido.
 
@@ -216,146 +317,106 @@ Creemos que una buena mesa se disfruta mejor cuando se comparte, por eso trabaja
 
 <div class="grid md:grid-cols-3 gap-8 mt-12">
 
-<div class="bg-gray-900 p-6 rounded-lg">
-<h3 class="font-bold text-xl mb-2">Productos frescos</h3>
-<p class="text-gray-400">Fiambres y quesos seleccionados para cada picada.</p>
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
+<h3 class="font-bold text-xl mb-2 text-amber-200">🎄 Productos frescos</h3>
+<p class="text-gray-300">Fiambres y quesos seleccionados para cada picada.</p>
 </div>
 
-<div class="bg-gray-900 p-6 rounded-lg">
-<h3 class="font-bold text-xl mb-2">Ambiente familiar</h3>
-<p class="text-gray-400">Un espacio ideal para disfrutar con amigos.</p>
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
+<h3 class="font-bold text-xl mb-2 text-amber-200">🥂 Ambiente familiar</h3>
+<p class="text-gray-300">Un espacio ideal para disfrutar con amigos.</p>
 </div>
 
-<div class="bg-gray-900 p-6 rounded-lg">
-<h3 class="font-bold text-xl mb-2">Tradición</h3>
-<p class="text-gray-400">Sabores pensados para compartir.</p>
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
+<h3 class="font-bold text-xl mb-2 text-amber-200">⭐ Tradición</h3>
+<p class="text-gray-300">Sabores pensados para compartir.</p>
 </div>
 
 </div>
 
 </section>
- 
+
 <!-- NOVEDADES -->
 
-<section class="py-16 bg-gray-800 text-center">
+<section class="py-16 bg-[#13211a] text-center border-y border-amber-400/20">
 
-<h2 class="text-3xl font-bold mb-10">
+<h2 class="text-3xl font-bold mb-6 text-amber-300">
 NOVEDADES
 </h2>
 
-<div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto px-6">
-
-<!-- NOV 1-->
-
-<div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg">
-
-<img 
-src="img/julio_sandwich.jpg" 
-alt="Sandwiches"
-class="w-full h-full object-cover">
-
-</div>
-
-<!-- NOV 2-->
-
-<div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg">
-
-<img 
-src="img/julio_pizzas.jpg" 
-alt="Pizzas"
-class="w-full h-full object-cover">
-
-</div>
-
+<div class="max-w-3xl mx-auto px-6">
+  <div class="bg-[#1b3026] gold-border rounded-xl p-8 shadow-lg">
+    <p class="text-xl font-semibold text-amber-100">✨ Muy pronto nuevas novedades</p>
+    <p class="text-gray-300 mt-2">Estamos actualizando nuestras propuestas para estas fiestas. ¡Seguinos en Instagram para enterarte primero!</p>
+  </div>
 </div>
 
 </section>
 
-
- 
 <!-- PROMOS -->
 
-<section class="py-16 bg-gray-800 text-center">
+<section class="py-16 bg-[#2c0d12] text-center border-b border-amber-400/20">
 
-<h2 class="text-3xl font-bold mb-10">
+<h2 class="text-3xl font-bold mb-6 text-amber-300">
 Promos
 </h2>
 
-<div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto px-6">
-
-<!-- Promo 1 -->
-
-<div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg">
-
-<img 
-src="img/menupizzas.jpg" 
-alt="Promo Pizzas"
-class="w-full h-full object-cover">
-
-</div>
-
-<!-- Promo 2 -->
-
-<div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg">
-
-<img 
-src="img/menujueves.jpg" 
-alt="Promo Jueves"
-class="w-full h-full object-cover">
-
-</div>
-
+<div class="max-w-3xl mx-auto px-6">
+  <div class="bg-[#3d1219] gold-border rounded-xl p-8 shadow-lg">
+    <p class="text-xl font-semibold text-amber-100">🎁 Promociones actualizadas próximamente</p>
+    <p class="text-gray-200 mt-2">Consultanos por WhatsApp las promos vigentes de la semana y reservas grupales.</p>
+  </div>
 </div>
 
 </section>
 
 <!-- MENU -->
 
-<section class="py-16 text-center">
+<section class="py-16 text-center px-6">
 
-<h2 class="text-3xl font-bold mb-10">
+<h2 class="text-3xl font-bold mb-10 text-amber-300">
 Menú Destacado
 </h2>
 
 <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
 
-<div class="bg-gray-900 p-6 rounded-lg">
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
 
 <img src="img/menu3.jpg" class="rounded-lg mb-4 w-full h-49 object-cover">
 
-<h3 class="font-bold">
-Picada Fria
+<h3 class="font-bold text-xl text-amber-200 mb-2">
+Picada Fría
 </h3>
 
-<p class="text-gray-400">
+<p class="text-gray-300">
 Jamon cocido y crudo; quesos; Salame; aceitunas; Porotos; Ensalada Rusa; Vitel Tone; Lengua la vinagreta; Calamares; Mejillones; Pollo en escabeche; Queso saborizados; ¡y mucho más!
 </p>
 
 </div>
 
-<div class="bg-gray-900 p-6 rounded-lg">
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
 
 <img src="img/menu2.jpg" class="rounded-lg mb-4 w-full h-49 object-cover">
 
-<h3 class="font-bold">
+<h3 class="font-bold text-xl text-amber-200 mb-2">
 Picada caliente
 </h3>
 
-<p class="text-gray-400">
+<p class="text-gray-300">
 Rabas; Aros de cebolla; Chorizo a la pomarola; Bondiola a la barbacoa; Albondiguitas en salsa filetto; Pollo al verdeo; Cornalitos; Papas fritas; Bastoncitos de mozzarella; Bastoncitos de pollo; Mariscos; ¡Y mucho más!
 </p>
 
 </div>
 
-<div class="bg-gray-900 p-6 rounded-lg">
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
 
 <img src="img/pizza.jpg" class="rounded-lg mb-4 w-full h-49 object-cover">
 
-<h3 class="font-bold">
+<h3 class="font-bold text-xl text-amber-200 mb-2">
 Pizzas variadas
 </h3>
 
-<p class="text-gray-400">
+<p class="text-gray-300">
 Muzzarella; Fugazzeta; Jamon y Morrones; Fugazetta 'El tano'
 </p>
 
@@ -367,35 +428,12 @@ Muzzarella; Fugazzeta; Jamon y Morrones; Fugazetta 'El tano'
 
 <!-- ARTISTAS -->
 
-<section id="proximos-artistas" class="py-24 bg-gray-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="text-3xl font-bold text-center mb-12 text-slate-100">Próximos Artistas</h2>
-    
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">  
-            
-      <!-- Artistas 1  -->
-      <div class="artist-card rounded-xl overflow-hidden shadow-lg">
-        <img src="img/maranaho_15_agosto.jpg" alt="Los del Maranaho" class="gallery-image">
-        <p class="mt-2 text-center font-semibold text-slate-100">Los del Maranaho - 15 de Agosto</p>
-      </div>
-    
-      <!-- Artista 2  -->
-       <div class="artist-card rounded-xl overflow-hidden shadow-lg">
-        <img src="img/recondilla_22_agosto.jpg" alt="La Recondilla" class="gallery-image">
-        <p class="mt-2 text-center font-semibold text-slate-100">La Recondilla - 22 de Agosto</p>
-      </div>
-      
-       <!-- Artista 3 -->
-      <div class="artist-card rounded-xl overflow-hidden shadow-lg">
-        <img src="img/agostini_29_agosto.jpg" alt="Daniel Agostini" class="gallery-image">
-        <p class="mt-2 text-center font-semibold text-slate-100">Daniel Agostini - 29 de Agosto</p>
-      </div>
-
-    
-
-      
-      </div>
-      </div>
+<section id="proximos-artistas" class="py-16 bg-[#13211a] text-center border-y border-amber-400/20">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-6 text-amber-300">Próximos Artistas</h2>
+    <div class="bg-[#1b3026] gold-border rounded-xl p-8 shadow-lg">
+      <p class="text-xl font-semibold text-amber-100">🎶 Próximas fechas a confirmar</p>
+      <p class="text-gray-300 mt-2">Muy pronto anunciaremos los próximos shows en vivo.</p>
     </div>
   </div>
 </section>
@@ -404,49 +442,49 @@ Muzzarella; Fugazzeta; Jamon y Morrones; Fugazetta 'El tano'
 
 <section class="py-16">
 
-<h2 class="text-3xl font-bold text-center mb-10">
+<h2 class="text-3xl font-bold text-center mb-10 text-amber-300">
 Opiniones de clientes
 </h2>
 
 <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
 
-<div class="bg-gray-900 p-6 rounded-lg">
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
 
 <p class="text-yellow-400">★★★★★</p>
 
-<p class="text-gray-300 mt-2">
+<p class="text-gray-200 mt-2">
 Excelente lugar para comer picadas abundantes. Muy buen ambiente y atención.
 </p>
 
-<p class="mt-4 font-bold">
+<p class="mt-4 font-bold text-amber-200">
 — Cliente de Google
 </p>
 
 </div>
 
-<div class="bg-gray-900 p-6 rounded-lg">
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
 
 <p class="text-yellow-400">★★★★★</p>
 
-<p class="text-gray-300 mt-2">
+<p class="text-gray-200 mt-2">
 Las tablas son enormes y los fiambres de primera calidad.
 </p>
 
-<p class="mt-4 font-bold">
+<p class="mt-4 font-bold text-amber-200">
 — Reseña de Google
 </p>
 
 </div>
 
-<div class="bg-gray-900 p-6 rounded-lg">
+<div class="bg-[#162920] gold-border p-6 rounded-xl shadow-lg">
 
 <p class="text-yellow-400">★★★★☆</p>
 
-<p class="text-gray-300 mt-2">
+<p class="text-gray-200 mt-2">
 Muy buen restaurante para ir con amigos.
 </p>
 
-<p class="mt-4 font-bold">
+<p class="mt-4 font-bold text-amber-200">
 — Cliente habitual
 </p>
 
@@ -458,7 +496,7 @@ Muy buen restaurante para ir con amigos.
 
 <a href="https://www.google.com/search?q=Las+Picadas+del+Tano"
 target="_blank"
-class="bg-red-600 px-6 py-3 rounded-lg font-bold">
+class="bg-red-700 hover:bg-red-600 transition border border-amber-400/40 px-6 py-3 rounded-lg font-bold">
 
 Ver reseñas en Google
 
@@ -470,34 +508,35 @@ Ver reseñas en Google
 
 <!-- CONTACTO -->
 
-<section class="py-16 text-center bg-gray-900">
+<section class="py-16 text-center bg-[#2c0d12] border-t border-amber-400/20">
 
-<h2 class="text-3xl font-bold mb-6">
+<h2 class="text-3xl font-bold mb-6 text-amber-300">
 Contacto
 </h2>
 
-<p>
+<p class="text-gray-100">
 Méjico 590, Piñeyro
 </p>
 
-<p class="mt-2">
+<p class="mt-2 text-gray-100">
 Tel: 011 3354-1614
 </p>
 
 <a href="https://maps.google.com/?q=Mexico+590+Piñeyro"
 target="_blank"
-class="mt-6 inline-block bg-red-600 px-6 py-3 rounded-lg">
+class="mt-6 inline-block bg-green-700 hover:bg-green-600 transition border border-amber-400/40 px-6 py-3 rounded-lg font-bold">
 
 Ver en Google Maps
 
 </a>
 
 </section>
+
 <!-- LIBRO DE QUEJAS -->
 
-<section class="py-16 bg-gray-800 text-center">
+<section class="py-16 bg-[#13211a] text-center border-t border-amber-400/20">
 
-  <h2 class="text-3xl font-bold mb-6">
+  <h2 class="text-3xl font-bold mb-6 text-amber-300">
     Libro de Quejas
   </h2>
 
@@ -519,7 +558,8 @@ Ver en Google Maps
   </div>
 
 </section>
- <!-- POPUP VIDEO -->
+
+<!-- POPUP VIDEO -->
 
 <div id="popup" class="popup">
 
@@ -543,18 +583,37 @@ Ver en Google Maps
     </div>
 
 </div>
+
 <!-- BOTONES FLOTANTES -->
+
+<a href="https://www.instagram.com/laspicadasdeltanook/"
+class="floating-instagram"
+target="_blank"
+aria-label="Instagram">
+<svg viewBox="0 0 24 24" fill="none"
+     stroke="white"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8
+             4 4 0 0 1 16 11.37z"></path>
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+</svg>
+</a>
 
 <a href="https://wa.me/541133541614?text=Hola%20quiero%20reservar%20una%20mesa"
 class="floating-wa"
-target="_blank">
+target="_blank"
+aria-label="WhatsApp">
 
 <i data-lucide="message-circle"></i>
 
 </a>
 
 <a href="tel:1133541614"
-class="floating-phone">
+class="floating-phone"
+aria-label="Llamar">
 
 <i data-lucide="phone"></i>
 
@@ -562,7 +621,7 @@ class="floating-phone">
 
 <script>
 
-lucide.createIcons()
+lucide.createIcons();
 
 function actualizarHorario() {
 
@@ -613,53 +672,31 @@ function actualizarHorario() {
 }
 
 actualizarHorario();
-</script>
-</div>
-</script>
- <script>
 
 const popup = document.getElementById("popup");
 const cerrar = document.querySelector(".cerrar");
 const video = document.getElementById("videoPopup");
 
 window.addEventListener("load", function () {
-
     popup.style.display = "flex";
-
     video.play().catch(() => {});
-
 });
 
 cerrar.addEventListener("click", function () {
-
     popup.style.display = "none";
-
     video.pause();
-
     video.currentTime = 0;
-
 });
 
 popup.addEventListener("click", function(e){
-
     if(e.target === popup){
-
         popup.style.display = "none";
-
         video.pause();
-
         video.currentTime = 0;
-
     }
-
 });
 
 </script>
+
 </body>
 </html>
-
-
-
-
-
-
